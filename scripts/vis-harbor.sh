@@ -129,8 +129,11 @@ fi
 sudo rm -rf "${HARBOR_HOME:?}/"*
 sudo tar -xzf "${HARBOR_INSTALLER}" -C "${HARBOR_HOME}" --strip-components=1
 sudo cp "${HARBOR_HOME}/harbor.yml.tmpl" "${HARBOR_HOME}/harbor.yml"
-# Prevent untrusted project webhooks from reaching private network services.
-sudo sed -i -E 's/^([[:space:]]+allow_private_network_access:)[[:space:]]+true([[:space:]]|$)/\1 false\2/' "${HARBOR_HOME}/harbor.yml"
+# Restrict webhook destinations with Harbor 2.16's egress policy.
+sudo tee -a "${HARBOR_HOME}/harbor.yml" >/dev/null <<'EOF'
+webhook_egress:
+  policy: public_only
+EOF
 
 if [ -z "${HARBOR_ADMIN_PASSWORD}" ]; then
   echo '> Harbor admin password was not provided; staging installer and pre-pulling images for VIS UI configuration.'
