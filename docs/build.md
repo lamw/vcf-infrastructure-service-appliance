@@ -161,8 +161,8 @@ JVM reports `UseBASE64Intrinsics = false`.
 
 New builds stage Harbor v2.16.0 with private network webhook targets blocked.
 For an existing registry, back up its configuration and data and follow the
-Harbor upgrade procedure. Set `network.allow_private_network_access` to
-`false` in `harbor.yml` before regenerating the deployment configuration.
+Harbor upgrade procedure. Set `webhook_egress.policy` to
+`public_only` in `harbor.yml` before regenerating the deployment configuration.
 [Harbor upgrade guide](https://goharbor.io/docs/2.16.0/administration/upgrade/)
 [Harbor webhook advisory](https://github.com/goharbor/harbor/security/advisories/GHSA-2phj-cp9f-qq6w)
 
