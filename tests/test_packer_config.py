@@ -151,6 +151,8 @@ class PackerOptionalArtifactTest(unittest.TestCase):
         self.assertEqual(bom["harbor_version"], self.config["variables"]["harbor_version"])
         harbor = (ROOT / "scripts" / "vis-harbor.sh").read_text(encoding="utf-8")
         self.assertIn("allow_private_network_access:", harbor)
+        self.assertIn('HARBOR_INSTALLER="harbor-online-installer-${HARBOR_VERSION}-amd64.tgz"', harbor)
+        self.assertIn("set -eux", harbor)
         settings = (ROOT / "scripts" / "vis-settings.sh").read_text(encoding="utf-8")
         self.assertIn("apt-get -o APT::Update::Error-Mode=any update", settings)
         self.assertIn("apt-get -y --with-new-pkgs upgrade", settings)

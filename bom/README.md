@@ -29,7 +29,7 @@ build-time configuration, and pre-pulls the Harbor container images so Container
 Registry can start from the VIS UI without a first-use image fetch:
 
 ```text
-https://github.com/goharbor/harbor/releases/download/${harbor_version}/harbor-online-installer-${harbor_version}.tgz
+https://github.com/goharbor/harbor/releases/download/${harbor_version}/harbor-online-installer-${harbor_version}-amd64.tgz
 ```
 
 If `harbor_admin_password` is blank, the service remains disabled after the

@@ -1,4 +1,5 @@
 #!/bin/bash -eux
+set -eux
 
 export DEBIAN_FRONTEND=noninteractive
 
@@ -119,13 +120,14 @@ EOF
   fi
 fi
 
+HARBOR_INSTALLER="harbor-online-installer-${HARBOR_VERSION}-amd64.tgz"
 cd /opt/vis/installers
-if [ ! -f "harbor-online-installer-${HARBOR_VERSION}.tgz" ]; then
-  sudo curl -fL -o "harbor-online-installer-${HARBOR_VERSION}.tgz" "https://github.com/goharbor/harbor/releases/download/${HARBOR_VERSION}/harbor-online-installer-${HARBOR_VERSION}.tgz"
+if [ ! -f "${HARBOR_INSTALLER}" ]; then
+  sudo curl -fL -o "${HARBOR_INSTALLER}" "https://github.com/goharbor/harbor/releases/download/${HARBOR_VERSION}/${HARBOR_INSTALLER}"
 fi
 
 sudo rm -rf "${HARBOR_HOME:?}/"*
-sudo tar -xzf "harbor-online-installer-${HARBOR_VERSION}.tgz" -C "${HARBOR_HOME}" --strip-components=1
+sudo tar -xzf "${HARBOR_INSTALLER}" -C "${HARBOR_HOME}" --strip-components=1
 sudo cp "${HARBOR_HOME}/harbor.yml.tmpl" "${HARBOR_HOME}/harbor.yml"
 # Prevent untrusted project webhooks from reaching private network services.
 sudo sed -i -E 's/^([[:space:]]+allow_private_network_access:)[[:space:]]+true([[:space:]]|$)/\1 false\2/' "${HARBOR_HOME}/harbor.yml"
