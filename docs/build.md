@@ -2,7 +2,7 @@
 
 VIS currently uses Packer's `vmware-iso` workflow against a standalone ESX host. The build exports an OVA into `output-vmware-iso/`.
 
-The v1.0.5 appliance includes Outbound Proxy configuration for VCFDT downloads and online updates. New builds start with the proxy disabled; users configure it after deployment. Packer creates the protected proxy configuration directory, while updates preserve saved settings.
+The v1.0.6 appliance includes Outbound Proxy configuration for VCFDT downloads and online updates. New builds start with the proxy disabled; users configure it after deployment. Packer creates the protected proxy configuration directory, while updates preserve saved settings.
 
 ## Table of Contents
 
@@ -153,18 +153,33 @@ For an existing appliance, run `sudo apt-get update` and
 kernel is updated, reboot and verify the running kernel with `uname -r`.
 
 After updating the VIS application on an existing appliance, set the OIDC
-Provider image to `quay.io/keycloak/keycloak:26.8.2` and restart the provider
+Provider image to `quay.io/keycloak/keycloak:26.8.3` and restart the provider
 through VIS to apply the generated JVM options. The adapter disables Base64
 intrinsics as an interim mitigation for CVE-2026-114938. Verify the running
 JVM reports `UseBASE64Intrinsics = false`.
 [Keycloak advisory](https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938)
 
-New builds stage Harbor v2.15.5 with private network webhook targets blocked.
+New builds stage Harbor v2.16.0 with private network webhook targets blocked.
 For an existing registry, back up its configuration and data and follow the
 Harbor upgrade procedure. Set `network.allow_private_network_access` to
 `false` in `harbor.yml` before regenerating the deployment configuration.
-[Harbor upgrade guide](https://goharbor.io/docs/2.15.0/administration/upgrade/)
+[Harbor upgrade guide](https://goharbor.io/docs/2.16.0/administration/upgrade/)
 [Harbor webhook advisory](https://github.com/goharbor/harbor/security/advisories/GHSA-2phj-cp9f-qq6w)
 
 Track rollout and verification in
-[issue #36](https://github.com/lamw/vcf-infrastructure-service-appliance/issues/36).
+[issue #38](https://github.com/lamw/vcf-infrastructure-service-appliance/issues/38).
+
+The v1.0.6 BOM refresh uses Keycloak 26.8.3, Harbor 2.16.0, Flask >=3.1.3,
+and PyKMIP >=0.11.0. Keycloak's security release includes fixes for
+CVE-2026-127227, CVE-2026-114461, and CVE-2026-18967.
+[Keycloak release notes](https://www.keycloak.org/2026/12/keycloak-2683-released)
+
+Harbor 2.16.0 has a known issue creating replication policies for an upstream
+Harbor registry with empty credentials. Configure upstream credentials for that
+workflow.
+[Harbor release notes](https://github.com/goharbor/harbor/releases/tag/v2.16.0)
+
+Ubuntu security notice USN-9766-1 identifies kernel fixes in 7.0.0-48.48.
+Builds install available repository updates. Existing appliances need package
+updates and a reboot to activate a newer kernel.
+[Ubuntu security notice](https://ubuntu.com/security/notices/USN-9766-1)
