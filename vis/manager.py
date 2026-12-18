@@ -2099,7 +2099,7 @@ WantedBy=multi-user.target
         return str(self.service.settings.get("default_group", "vcf-admins")).strip() or "vcf-admins"
 
     def _image(self) -> str:
-        return str(self.service.settings.get("image", "quay.io/keycloak/keycloak:26.8.2")).strip()
+        return str(self.service.settings.get("image", "quay.io/keycloak/keycloak:26.8.3")).strip()
 
     def _login_theme(self) -> str:
         return str(self.service.settings.get("login_theme", "vis")).strip() or "vis"

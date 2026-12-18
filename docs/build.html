@@ -30,7 +30,7 @@
   <main>
     <h1 id="build">Build</h1>
 <p>VIS currently uses Packer&#x27;s <code>vmware-iso</code> workflow against a standalone ESX host. The build exports an OVA into <code>output-vmware-iso/</code>.</p>
-<p>The v1.0.5 appliance includes Outbound Proxy configuration for VCFDT downloads and online updates. New builds start with the proxy disabled; users configure it after deployment. Packer creates the protected proxy configuration directory, while updates preserve saved settings.</p>
+<p>The v1.0.6 appliance includes Outbound Proxy configuration for VCFDT downloads and online updates. New builds start with the proxy disabled; users configure it after deployment. Packer creates the protected proxy configuration directory, while updates preserve saved settings.</p>
 <h2 id="table-of-contents">Table of Contents</h2>
 <ul>
 <li><a href="#repository-layout">Repository Layout</a></li>
@@ -119,9 +119,12 @@ vis-update-&lt;version&gt;.zip.sha256.sig</code></pre>
 <h2 id="security-updates">Security Updates</h2>
 <p>Packer refreshes the Ubuntu package indexes and applies available package updates, including kernel upgrades that need newly named image and modules packages. Boot the resulting appliance and check <code>uname -r</code> against the installed Ubuntu kernel packages.</p>
 <p>For an existing appliance, run <code>sudo apt-get update</code> and <code>sudo apt-get --with-new-pkgs upgrade</code> during a maintenance window. If the kernel is updated, reboot and verify the running kernel with <code>uname -r</code>.</p>
-<p>After updating the VIS application on an existing appliance, set the OIDC Provider image to <code>quay.io/keycloak/keycloak:26.8.2</code> and restart the provider through VIS to apply the generated JVM options. The adapter disables Base64 intrinsics as an interim mitigation for CVE-2026-114938. Verify the running JVM reports <code>UseBASE64Intrinsics = false</code>. <a href="https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938">Keycloak advisory</a></p>
-<p>New builds stage Harbor v2.15.5 with private network webhook targets blocked. For an existing registry, back up its configuration and data and follow the Harbor upgrade procedure. Set <code>network.allow_private_network_access</code> to <code>false</code> in <code>harbor.yml</code> before regenerating the deployment configuration. <a href="https://goharbor.io/docs/2.15.0/administration/upgrade/">Harbor upgrade guide</a> <a href="https://github.com/goharbor/harbor/security/advisories/GHSA-2phj-cp9f-qq6w">Harbor webhook advisory</a></p>
-<p>Track rollout and verification in <a href="https://github.com/lamw/vcf-infrastructure-service-appliance/issues/36">issue #36</a>.</p>
+<p>After updating the VIS application on an existing appliance, set the OIDC Provider image to <code>quay.io/keycloak/keycloak:26.8.3</code> and restart the provider through VIS to apply the generated JVM options. The adapter disables Base64 intrinsics as an interim mitigation for CVE-2026-114938. Verify the running JVM reports <code>UseBASE64Intrinsics = false</code>. <a href="https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938">Keycloak advisory</a></p>
+<p>New builds stage Harbor v2.16.0 with private network webhook targets blocked. For an existing registry, back up its configuration and data and follow the Harbor upgrade procedure. Set <code>network.allow_private_network_access</code> to <code>false</code> in <code>harbor.yml</code> before regenerating the deployment configuration. <a href="https://goharbor.io/docs/2.16.0/administration/upgrade/">Harbor upgrade guide</a> <a href="https://github.com/goharbor/harbor/security/advisories/GHSA-2phj-cp9f-qq6w">Harbor webhook advisory</a></p>
+<p>Track rollout and verification in <a href="https://github.com/lamw/vcf-infrastructure-service-appliance/issues/38">issue #38</a>.</p>
+<p>The v1.0.6 BOM refresh uses Keycloak 26.8.3, Harbor 2.16.0, Flask &gt;=3.1.3, and PyKMIP &gt;=0.11.0. Keycloak&#x27;s security release includes fixes for CVE-2026-127227, CVE-2026-114461, and CVE-2026-18967. <a href="https://www.keycloak.org/2026/12/keycloak-2683-released">Keycloak release notes</a></p>
+<p>Harbor 2.16.0 has a known issue creating replication policies for an upstream Harbor registry with empty credentials. Configure upstream credentials for that workflow. <a href="https://github.com/goharbor/harbor/releases/tag/v2.16.0">Harbor release notes</a></p>
+<p>Ubuntu security notice USN-9766-1 identifies kernel fixes in 7.0.0-48.48. Builds install available repository updates. Existing appliances need package updates and a reboot to activate a newer kernel. <a href="https://ubuntu.com/security/notices/USN-9766-1">Ubuntu security notice</a></p>
   </main>
   <footer class="doc-footer">VCF Infrastructure Services Appliance documentation.</footer>
   <script>

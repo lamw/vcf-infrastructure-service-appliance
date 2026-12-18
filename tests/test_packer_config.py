@@ -147,16 +147,18 @@ class PackerOptionalArtifactTest(unittest.TestCase):
 
     def test_packer_security_updates_cover_harbor_and_ubuntu(self):
         bom = json.loads((ROOT / "bom" / "vis-bom.json").read_text(encoding="utf-8"))
-        self.assertEqual("v2.15.5", bom["harbor_version"])
+        self.assertEqual("v2.16.0", bom["harbor_version"])
         self.assertEqual(bom["harbor_version"], self.config["variables"]["harbor_version"])
         harbor = (ROOT / "scripts" / "vis-harbor.sh").read_text(encoding="utf-8")
         self.assertIn("allow_private_network_access:", harbor)
+        self.assertIn('HARBOR_INSTALLER="harbor-online-installer-${HARBOR_VERSION}-amd64.tgz"', harbor)
+        self.assertIn("set -eux", harbor)
         settings = (ROOT / "scripts" / "vis-settings.sh").read_text(encoding="utf-8")
         self.assertIn("apt-get -o APT::Update::Error-Mode=any update", settings)
         self.assertIn("apt-get -y --with-new-pkgs upgrade", settings)
 
     def test_packer_exposes_keycloak_image_bom_variable(self):
-        self.assertEqual("quay.io/keycloak/keycloak:26.8.2", self.config["variables"]["keycloak_image"])
+        self.assertEqual("quay.io/keycloak/keycloak:26.8.3", self.config["variables"]["keycloak_image"])
         bom = json.loads((ROOT / "bom" / "vis-bom.json").read_text(encoding="utf-8"))
         self.assertEqual(self.config["variables"]["keycloak_image"], bom["keycloak_image"])
         harbor_provisioner = next(
