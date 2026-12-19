@@ -32,6 +32,24 @@ For offline updates, download the matching release files from a trusted machine 
 
 VIS verifies the SHA256 signature with the built-in VIS release public key, verifies the archive hash, safely extracts the release, and then applies the same update workflow used by online updates.
 
+### Upgrading to v1.0.6
+
+Download the signed update bundle from the [v1.0.6 release](https://github.com/lamw/vcf-infrastructure-service-appliance/releases/tag/v1.0.6) and upload these three files under **Appliance > Updates**:
+
+- `vis-update-1.0.6.zip`
+- `vis-update-1.0.6.zip.sha256`
+- `vis-update-1.0.6.zip.sha256.sig`
+
+Back up the appliance and service data before upgrading. The application update refreshes VIS code and Python dependencies. Complete the following maintenance steps for existing deployments:
+
+1. In OIDC Provider settings, select `quay.io/keycloak/keycloak:26.8.3` and restart the provider through VIS.
+2. Back up Harbor configuration and registry data, then follow the [Harbor 2.16 upgrade procedure](https://goharbor.io/docs/2.16.0/administration/upgrade/). Configure `webhook_egress.policy: public_only` in `harbor.yml` before regenerating the deployment configuration.
+3. Run `sudo apt-get update` and `sudo apt-get --with-new-pkgs upgrade` during a maintenance window. Reboot after kernel updates and verify the running version with `uname -r`.
+
+The published v1.0.6 appliance includes kernel `7.0.0-48-generic` (`linux-image-generic 7.0.0-48.48`), Keycloak 26.8.3 and Harbor 2.16.0. Existing saved service image selections and installed Harbor deployments require the steps above.
+
+Harbor 2.16.0 has a known issue creating replication policies against an upstream Harbor registry with empty credentials. Configure upstream credentials for that workflow.
+
 ### Outbound Proxy
 
 Starting with VIS v1.0.5, configure **Appliance > Outbound Proxy** if Internet access requires an HTTP/HTTPS proxy.
