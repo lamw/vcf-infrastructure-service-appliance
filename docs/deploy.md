@@ -27,20 +27,21 @@ Storage consumption will increase based on which services are enabled and how th
 
 GitHub release assets have a file size limit, so VIS release OVAs may be published as split parts. Download every part and the checksum manifest before reconstructing the OVA.
 
-Example release assets:
+VIS v1.0.6 is available from the [v1.0.6 release](https://github.com/lamw/vcf-infrastructure-service-appliance/releases/tag/v1.0.6). Download all four OVA parts and both checksum files.
 
 ```text
-vcf-infrastructure-services-appliance-1.0.5.ova.part-aa
-vcf-infrastructure-services-appliance-1.0.5.ova.part-ab
-vcf-infrastructure-services-appliance-1.0.5.ova.part-ac
-vcf-infrastructure-services-appliance-1.0.5.ova.sha256
-vcf-infrastructure-services-appliance-1.0.5.ova.parts.sha256
+vcf-infrastructure-services-appliance-1.0.6.ova.part-aa
+vcf-infrastructure-services-appliance-1.0.6.ova.part-ab
+vcf-infrastructure-services-appliance-1.0.6.ova.part-ac
+vcf-infrastructure-services-appliance-1.0.6.ova.part-ad
+vcf-infrastructure-services-appliance-1.0.6.ova.sha256
+vcf-infrastructure-services-appliance-1.0.6.ova.parts.sha256
 ```
 
 Verify the downloaded parts first:
 
 ```shell
-shasum -a 256 -c vcf-infrastructure-services-appliance-1.0.5.ova.parts.sha256
+shasum -a 256 -c vcf-infrastructure-services-appliance-1.0.6.ova.parts.sha256
 ```
 
 Reconstruct the OVA:
@@ -48,19 +49,19 @@ Reconstruct the OVA:
 * Linux/macOS
 
 ```shell
-cat vcf-infrastructure-services-appliance-1.0.5.ova.part-* > vcf-infrastructure-services-appliance-1.0.5.ova
+cat vcf-infrastructure-services-appliance-1.0.6.ova.part-* > vcf-infrastructure-services-appliance-1.0.6.ova
 ```
 
 * Windows PowerShell
 ```shell
-cmd /c 'copy /b vcf-infrastructure-services-appliance-1.0.5.ova.part-a* vcf-infrastructure-services-appliance-1.0.5.ova'
+cmd /c 'copy /b vcf-infrastructure-services-appliance-1.0.6.ova.part-a* vcf-infrastructure-services-appliance-1.0.6.ova'
 ```
 
 
 Verify the reconstructed OVA before importing it:
 
 ```shell
-shasum -a 256 -c vcf-infrastructure-services-appliance-1.0.5.ova.sha256
+shasum -a 256 -c vcf-infrastructure-services-appliance-1.0.6.ova.sha256
 ```
 
 The final checksum must pass before deploying the OVA. If it fails, delete the reconstructed OVA, re-download the failed part listed by `shasum`, and repeat the verification.
@@ -69,9 +70,9 @@ Release maintainers can create the split files and checksums with:
 
 ```shell
 cd output-vmware-iso
-shasum -a 256 vcf-infrastructure-services-appliance-1.0.5.ova > vcf-infrastructure-services-appliance-1.0.5.ova.sha256
-split -b 1900m vcf-infrastructure-services-appliance-1.0.5.ova vcf-infrastructure-services-appliance-1.0.5.ova.part-
-shasum -a 256 vcf-infrastructure-services-appliance-1.0.5.ova.part-* > vcf-infrastructure-services-appliance-1.0.5.ova.parts.sha256
+shasum -a 256 vcf-infrastructure-services-appliance-1.0.6.ova > vcf-infrastructure-services-appliance-1.0.6.ova.sha256
+split -b 1900m vcf-infrastructure-services-appliance-1.0.6.ova vcf-infrastructure-services-appliance-1.0.6.ova.part-
+shasum -a 256 vcf-infrastructure-services-appliance-1.0.6.ova.part-* > vcf-infrastructure-services-appliance-1.0.6.ova.parts.sha256
 ```
 
 ## vCenter Server Deployment
@@ -98,7 +99,7 @@ Step 2 - Edit the variables based on your environment
 
 ```shell
 OVFTOOL="/Applications/VMware OVF Tool/ovftool"
-VIS_OVA="./output-vmware-iso/vcf-infrastructure-services-appliance-1.0.5.ova"
+VIS_OVA="./output-vmware-iso/vcf-infrastructure-services-appliance-1.0.6.ova"
 
 # ESX deployment target
 ESX_HOST="172.30.0.10"

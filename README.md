@@ -2,6 +2,8 @@
 
 The **VCF Infrastructure Services (VIS) Appliance** is an Ubuntu-based virtual appliance that provides key infrastructure services for accelerating VMware Cloud Foundation (VCF) 9.1 lab and proof-of-concept deployments. VIS includes a user-friendly web management interface that allows users to quickly get started without requiring in-depth knowledge of the underlying services.
 
+[Download VIS v1.0.6](https://github.com/lamw/vcf-infrastructure-service-appliance/releases/tag/v1.0.6). The appliance is supplied as four OVA parts with checksums, alongside a signed offline update bundle. See the [deployment instructions](docs/deploy.md) and [upgrade guidance](docs/usage.md#upgrading-to-v1-0-6).
+
 ![VIS Appliance service summary](docs/images/vis-service-summary.png)
 
 VIS includes the following capabilities:

@@ -4,6 +4,8 @@ VIS currently uses Packer's `vmware-iso` workflow against a standalone ESX host.
 
 The v1.0.6 appliance includes Outbound Proxy configuration for VCFDT downloads and online updates. New builds start with the proxy disabled; users configure it after deployment. Packer creates the protected proxy configuration directory, while updates preserve saved settings.
 
+The published [v1.0.6 release](https://github.com/lamw/vcf-infrastructure-service-appliance/releases/tag/v1.0.6) includes Keycloak 26.8.3, Harbor 2.16.0 and kernel `7.0.0-48-generic` (`linux-image-generic 7.0.0-48.48`). Its Python dependency minimums are Flask 3.1.3 and PyKMIP 0.11.0. The appliance download contains four OVA parts and a signed offline update bundle.
+
 ## Table of Contents
 
 - [Repository Layout](#repository-layout)

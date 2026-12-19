@@ -47,6 +47,21 @@
 <li><code>vis-update-&lt;version&gt;.zip.sha256.sig</code></li>
 </ul>
 <p>VIS verifies the SHA256 signature with the built-in VIS release public key, verifies the archive hash, safely extracts the release, and then applies the same update workflow used by online updates.</p>
+<h3 id="upgrading-to-v1-0-6">Upgrading to v1.0.6</h3>
+<p>Download the signed update bundle from the <a href="https://github.com/lamw/vcf-infrastructure-service-appliance/releases/tag/v1.0.6">v1.0.6 release</a> and upload these three files under <strong>Appliance &gt; Updates</strong>:</p>
+<ul>
+<li><code>vis-update-1.0.6.zip</code></li>
+<li><code>vis-update-1.0.6.zip.sha256</code></li>
+<li><code>vis-update-1.0.6.zip.sha256.sig</code></li>
+</ul>
+<p>Back up the appliance and service data before upgrading. The application update refreshes VIS code and Python dependencies. Complete the following maintenance steps for existing deployments:</p>
+<ol>
+<li>In OIDC Provider settings, select <code>quay.io/keycloak/keycloak:26.8.3</code> and restart the provider through VIS.</li>
+<li>Back up Harbor configuration and registry data, then follow the <a href="https://goharbor.io/docs/2.16.0/administration/upgrade/">Harbor 2.16 upgrade procedure</a>. Configure <code>webhook_egress.policy: public_only</code> in <code>harbor.yml</code> before regenerating the deployment configuration.</li>
+<li>Run <code>sudo apt-get update</code> and <code>sudo apt-get --with-new-pkgs upgrade</code> during a maintenance window. Reboot after kernel updates and verify the running version with <code>uname -r</code>.</li>
+</ol>
+<p>The published v1.0.6 appliance includes kernel <code>7.0.0-48-generic</code> (<code>linux-image-generic 7.0.0-48.48</code>), Keycloak 26.8.3 and Harbor 2.16.0. Existing saved service image selections and installed Harbor deployments require the steps above.</p>
+<p>Harbor 2.16.0 has a known issue creating replication policies against an upstream Harbor registry with empty credentials. Configure upstream credentials for that workflow.</p>
 <h3 id="outbound-proxy">Outbound Proxy</h3>
 <p>Starting with VIS v1.0.5, configure <strong>Appliance &gt; Outbound Proxy</strong> if Internet access requires an HTTP/HTTPS proxy.</p>
 <ol>
